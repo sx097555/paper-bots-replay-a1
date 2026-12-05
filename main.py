@@ -387,13 +387,13 @@ MAX_AGE = 3
 STAKE_LAMPORTS = 100_000_000  # 0.1 SOL
 MIN_BUY_LAMPORTS = 5_000_000  # 0.005 SOL
 # Real SOL reserve window at decision time (lamports).
-MIN_REAL_SOL = 300_000_000   # 0.3 SOL
+MIN_REAL_SOL = 500_000_000   # 0.5 SOL: a launch with some real demand behind it
 MAX_REAL_SOL = 30_000_000_000  # 30 SOL
 # Creator's own buys in the create slot: at most this (lamports).
-MAX_DEV_BUY = 2_500_000_000  # 2.5 SOL
+MAX_DEV_BUY = 1_000_000_000  # 1.0 SOL: a big creator buy is a dump in waiting
 # Distinct non-creator buyers seen before entry, at most: a launch bundled
 # by many wallets is a dump in waiting.
-MAX_BUYERS = 3
+MAX_BUYERS = 2
 # Lamports sold by others / lamports bought, as bps, at most.
 MAX_SELL_RATIO_BPS = 10_000
 # Largest single non-creator sell seen, as bps of real SOL before it, at most.
