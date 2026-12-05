@@ -391,9 +391,11 @@ MIN_REAL_SOL = 500_000_000   # 0.5 SOL: a launch with some real demand behind it
 MAX_REAL_SOL = 30_000_000_000  # 30 SOL
 # Creator's own buys in the create slot: at most this (lamports).
 MAX_DEV_BUY = 1_000_000_000  # 1.0 SOL: a big creator buy is a dump in waiting
-# Distinct non-creator buyers seen before entry, at most: a launch bundled
-# by many wallets is a dump in waiting.
-MAX_BUYERS = 1
+# Distinct non-creator buyers seen before entry: at least one real buyer
+# must have shown up, and at most this many — a launch bundled by many
+# wallets is a dump in waiting.
+MIN_BUYERS = 1
+MAX_BUYERS = 2
 # Lamports sold by others / lamports bought, as bps, at most.
 MAX_SELL_RATIO_BPS = 10_000
 # Largest single non-creator sell seen, as bps of real SOL before it, at most.
@@ -409,12 +411,11 @@ MIN_RECENT_BUYERS = 0
 SKIP_DEV_SOLD = True
 BUY_SLIPPAGE_BPS = 10_000
 # Exits (bps over/under the position's basis = cost + tx fees paid).
-TP_BPS = 2_500       # take profit at +25%: with the tight entry filter the
-                     # winners are higher quality, let them run further
+TP_BPS = 1_500       # take profit at +15%
 SL_BPS = 800         # stop loss at -8%: cut losers faster
 TRAIL_ARM_BPS = 1_000_000  # trailing stop: effectively off
 TRAIL_BPS = 1_000
-MAX_HOLD = 20        # exit after holding this many slots
+MAX_HOLD = 10        # exit after holding this many slots
 EXIT_ON_DEV_SELL = True
 # Guardrail pacing: aim for FILL_TARGET fills over WINDOW_SECONDS of block
 # time; when behind, split each order into more pieces (each piece is one
@@ -706,7 +707,7 @@ def on_batch(state, batch):
             continue
         if c.dev_buy > MAX_DEV_BUY:
             continue
-        if len(c.buyers) > MAX_BUYERS:
+        if len(c.buyers) < MIN_BUYERS or len(c.buyers) > MAX_BUYERS:
             continue
         if c.bought > 0 and c.sold_by_others * BPS > c.bought * MAX_SELL_RATIO_BPS:
             continue
