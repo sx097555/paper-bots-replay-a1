@@ -415,15 +415,16 @@ MIN_RECENT_BUYERS = 0
 SKIP_DEV_SOLD = True
 BUY_SLIPPAGE_BPS = 10_000
 # Exits (bps over/under the position's basis = cost + tx fees paid).
-# The dev data says 40% of filtered launches touch +50% at some point and
-# 5.5% complete at ~11x entry, so the take-profit is set wide and the hold
-# long: sell the pop, not the first wiggle. Tested as V10 after V9.
+# V11: the V10 test showed a -8% stop kills future runners before they run
+# (they dip first), so the stop is widened to -30% and the dev-sell exit is
+# off — the ride is protected by the 1500-slot hold expiry instead. The
+# 5-position cap still bounds the downside: at most 0.5 SOL is ever at risk.
 TP_BPS = 5_000       # take profit at +50%
-SL_BPS = 800         # stop loss at -8%: cut losers faster
+SL_BPS = 3_000       # stop loss at -30%: only cut the truly dead
 TRAIL_ARM_BPS = 1_000_000  # trailing stop: effectively off
 TRAIL_BPS = 1_000
 MAX_HOLD = 1_500     # exit after holding this many slots (~10 min)
-EXIT_ON_DEV_SELL = True
+EXIT_ON_DEV_SELL = False
 # Guardrail pacing: aim for FILL_TARGET fills over WINDOW_SECONDS of block
 # time; when behind, split each order into more pieces (each piece is one
 # fill, at the same price, costing one extra tx fee).
