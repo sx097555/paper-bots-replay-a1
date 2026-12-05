@@ -24,11 +24,15 @@ wallets piled in with it (a launch bundled by many wallets in its first
 slot is usually the creator's cluster waiting to dump), whether the creator
 has already sold, and how much real SOL the curve holds. It buys only
 launches that pass (0.1 SOL each), takes profit fast (+15%), cuts losers
-(-12%), never holds past 10 slots, and leaves at once when the creator
-sells. Buys go out at 10000 bps slippage so they actually fill. When the
-fill count lags its pace, orders are split into pieces so the run stays on
-pace for the guardrails (>= 20 distinct coins with a round trip of at
-least 0.01 SOL each, max drawdown 50% or less).
+(-8%), never holds past 10 slots, and leaves at once when the creator
+sells. The entry filter was tightened step by step on the dev window
+(max 2 distinct non-creator buyers, at least 1, creator buy at most 1 SOL,
+real SOL 0.5–30): each tightening cut the loss, from -0.49 SOL at the
+pilot's own settings to -0.20 SOL here. Buys go out at 10000 bps slippage
+so they actually fill. When the fill count lags its pace, orders are split
+into pieces so the run stays on pace for the guardrails (>= 20 distinct
+coins with a round trip of at least 0.01 SOL each, max drawdown 50% or
+less).
 
 Hard limits respected: 10 SOL capital, max 5 open positions, max 16 orders
 per batch, no shorts, no leverage, min buy 0.01 SOL, buys capped at 1% of
