@@ -393,7 +393,7 @@ MAX_REAL_SOL = 30_000_000_000  # 30 SOL
 MAX_DEV_BUY = 1_000_000_000  # 1.0 SOL: a big creator buy is a dump in waiting
 # Distinct non-creator buyers seen before entry, at most: a launch bundled
 # by many wallets is a dump in waiting.
-MAX_BUYERS = 2
+MAX_BUYERS = 1
 # Lamports sold by others / lamports bought, as bps, at most.
 MAX_SELL_RATIO_BPS = 10_000
 # Largest single non-creator sell seen, as bps of real SOL before it, at most.
