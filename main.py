@@ -409,11 +409,12 @@ MIN_RECENT_BUYERS = 0
 SKIP_DEV_SOLD = True
 BUY_SLIPPAGE_BPS = 10_000
 # Exits (bps over/under the position's basis = cost + tx fees paid).
-TP_BPS = 1_500       # take profit at +15%
+TP_BPS = 2_500       # take profit at +25%: with the tight entry filter the
+                     # winners are higher quality, let them run further
 SL_BPS = 800         # stop loss at -8%: cut losers faster
 TRAIL_ARM_BPS = 1_000_000  # trailing stop: effectively off
 TRAIL_BPS = 1_000
-MAX_HOLD = 10        # exit after holding this many slots
+MAX_HOLD = 20        # exit after holding this many slots
 EXIT_ON_DEV_SELL = True
 # Guardrail pacing: aim for FILL_TARGET fills over WINDOW_SECONDS of block
 # time; when behind, split each order into more pieces (each piece is one
