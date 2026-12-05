@@ -675,13 +675,15 @@ def on_batch(state, batch):
         if c is not None:
             c.done = True
 
-    # Entries: first buys only (no adds), in CreateEvent order.
+    # Entries: first buys only (no adds: a coin is bought at most once).
     free = state.free_cash_lamports() - tx * len(orders)
     open_count = state.committed_position_count()
     for c in list(_coins.values()):
         if len(orders) >= cap:
             break
         if c.done or c.complete:
+            continue
+        if c.buys_sent > 0:
             continue
         age = state.slot - c.create_slot
         if age > MAX_AGE:
